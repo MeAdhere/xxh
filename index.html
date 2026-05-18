@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行行好 · AI心愿助力平台</title>
+    <style>
+        :root {
+            --bg: #fef9f4;
+            --card-bg: #ffffff;
+            --primary: #ff7b5c;
+            --primary-light: #fff0ec;
+            --primary-dark: #e85d3c;
+            --gold: #f0a855;
+            --gold-light: #fff7ed;
+            --success: #5cb878;
+            --success-light: #edfaf2;
+            --purple: #7c6ff7;
+            --purple-light: #f4f2ff;
+            --text: #3d3344;
+            --text-secondary: #7a6e80;
+            --text-light: #a094a8;
+            --border: #f0e8e0;
+            --shadow-sm: 0 1px 3px rgba(60, 30, 20, 0.06);
+            --shadow: 0 4px 16px rgba(60, 30, 20, 0.08);
+            --shadow-lg: 0 12px 32px rgba(60, 30, 20, 0.12);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(ellipse at 20% 10%, #fff3ee 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 90%, #fff7f0 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, #fefaf6 0%, transparent 70%);
+        }
+
+        /* ========== 顶部导航 ========== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            box-shadow: 0 1px 8px rgba(60, 30, 20, 0.04);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .nav-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff9a7b, #ff6b4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(255, 107, 78, 0.3);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%,
+            100% {
+                box-shadow: 0 3px 12px rgba(255, 107, 78, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 24px rgba(255, 107, 78, 0.5);
+            }
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.93rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff8a65, #ff6b4e);
+            color: #fff;
+            box-shadow: 0 3px 14px rgba(255, 107, 78, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(255, 107, 78, 0.45);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border);
+        }
+        .btn-ghost:hover {
+            background: #faf7f4;
+            border-color: #d5c8bb;
+        }
+        .btn-sm {
+            padding: 7px 15px;
+            font-size: 0.82rem;
+            border-radius: 40px;
+        }
+        .btn-xs {
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-bg);
+            padding: 7px 14px 7px 7px;
+            border-radius: 50px;
+            border: 1.5px solid var(--border);
+            cursor: default;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+        }
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffe0d5, #ffc3a8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .points-display {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 2px;
+        }
+
+        /* ========== 主布局 ========== */
+        .main-container {
+            display: flex;
+            gap: 20px;
+            padding: 20px 24px 40px;
+            max-width: 1340px;
+            margin: 0 auto;
+        }
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .sidebar {
+            width: 340px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ========== 分区标题 ========== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.4px;
+        }
+        .section-badge {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            background: var(--card-bg);
+            padding: 5px 12px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-tag {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            transition: var(--transition);
+            font-weight: 500;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .filter-tag.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        .filter-tag:hover {
+            border-color: #d5c8bb;
+        }
+
+        /* ========== 心愿卡片网格 ========== */
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .wish-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1.5px solid transparent;
+            position: relative;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .wish-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+            border-color: #ffe8dd;
+        }
+        .wish-card.urgent {
+            border-left: 4px solid #ff6b4e;
+        }
+        .wish-card.achieved {
+            border-left: 4px solid var(--success);
+            background: #fafff8;
+        }
+        .wish-card .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .wish-card .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce4d8, #f8c9b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .wish-card .user-name {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+        .wish-card .time-label {
+            font-size: 0.73rem;
+            color: var(--text-light);
+            margin-left: auto;
+            background: #f9f5f0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .time-label.warning {
+            background: #fff5f2;
+            color: #e85d3c;
+            animation: timeBlink 1.5s ease-in-out infinite;
+        }
+        @keyframes timeBlink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.55;
+            }
+        }
+        .wish-card .wish-content {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .wish-card .ai-message {
+            background: #fdf9f5;
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: #8b7355;
+            font-style: italic;
+            border-left: 3px solid #f0d5b8;
+            line-height: 1.5;
+            position: relative;
+        }
+        .ai-message::before {
+            content: '🤖 AI暖心文案';
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #c4a882;
+            font-style: normal;
+            margin-bottom: 3px;
+            letter-spacing: 0.3px;
+        }
+        .wish-card .tag-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .wish-tag {
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+            background: #faf5f0;
+            color: #8b6f55;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .wish-card .progress-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .progress-bar-wrap {
+            height: 10px;
+            background: #f3ece4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #ffb088, #ff7b5c);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .progress-bar-fill.near-full {
+            background: linear-gradient(90deg, #ffb088, #ff5c3a);
+            animation: glowBar 1.2s ease-in-out infinite;
+        }
+        @keyframes glowBar {
+            0%,
+            100% {
+                box-shadow: 0 0 6px rgba(255, 107, 78, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 16px rgba(255, 90, 50, 0.7);
+            }
+        }
+        .wish-card .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .btn-help {
+            flex: 1;
+            padding: 11px 18px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+            transition: var(--transition);
+            background: linear-gradient(135deg, #ff9a7b, #ff6b4e);
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(255, 107, 78, 0.3);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-help:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 78, 0.45);
+        }
+        .btn-help:active {
+            transform: scale(0.94);
+            transition: 0.1s;
+        }
+        .btn-help:disabled {
+            background: #e0d8cf;
+            color: #b0a598;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        .btn-help.helped {
+            background: #e8e2d9;
+            color: #9b8c7a;
+            box-shadow: none;
+            pointer-events: none;
+        }
+        .helper-avatars {
+            display: flex;
+            align-items: center;
+            gap: -6px;
+        }
+        .helper-avatar-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #f0e0d0;
+            border: 2px solid #fff;
+            margin-left: -8px;
+            font-size: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .helper-avatar-dot:first-child {
+            margin-left: 0;
+        }
+        .helper-count {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        /* 达成状态 */
+        .achieved-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--success-light);
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.15);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .failed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f9f5f2;
+            color: #b0a090;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+        }
+
+        /* ========== 侧边栏 ========== */
+        .sidebar-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            border: 1.5px solid transparent;
+        }
+        .sidebar-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            color: var(--text);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .rank-item:hover {
+            background: #fdf9f5;
+        }
+        .rank-num {
+            font-weight: 800;
+            font-size: 1.1rem;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .rank-num.top1 {
+            color: #f0a855;
+        }
+        .rank-num.top2 {
+            color: #c0b0a0;
+        }
+        .rank-num.top3 {
+            color: #d4a080;
+        }
+        .rank-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .rank-title {
+            font-weight: 600;
+            font-size: 0.84rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rank-meta {
+            font-size: 0.72rem;
+            color: var(--text-light);
+        }
+        /* AI Agent面板 */
+        .agent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .agent-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            background: #fafaf8;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        .agent-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: agentPulse 2s ease-in-out infinite;
+        }
+        .agent-dot.online {
+            background: #5cb878;
+            box-shadow: 0 0 8px rgba(92, 184, 120, 0.5);
+        }
+        .agent-dot.busy {
+            background: #f0a855;
+            box-shadow: 0 0 8px rgba(240, 168, 85, 0.5);
+            animation-duration: 0.7s;
+        }
+        @keyframes agentPulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.5);
+            }
+        }
+        .agent-name {
+            font-weight: 600;
+            flex: 1;
+            font-size: 0.8rem;
+        }
+        .agent-status {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        .admin-badge-mini {
+            font-size: 0.7rem;
+            background: #fff;
+            border: 1px solid #e0d5c8;
+            padding: 3px 10px;
+            border-radius: 20px;
+            color: #8b7355;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ========== 弹窗 ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(40, 20, 10, 0.5);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 28px 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(40, 20, 10, 0.25);
+            animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+        }
+        .modal .subtitle {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+        .modal textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 2px solid #f0e8e0;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: var(--transition);
+            background: #fefcf9;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .modal textarea:focus {
+            outline: none;
+            border-color: #ffb8a0;
+            box-shadow: 0 0 0 4px rgba(255, 120, 80, 0.08);
+            background: #fff;
+        }
+        .modal .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            justify-content: flex-end;
+        }
+        .char-count {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-align: right;
+            margin-top: 4px;
+        }
+        /* AI审核动画 */
+        .ai-review-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            gap: 16px;
+        }
+        .ai-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #f0e8e0;
+            border-top-color: #ff7b5c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .ai-review-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            animation: fadeText 1.5s ease-in-out infinite;
+        }
+        @keyframes fadeText {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ========== Toast ========== */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #fff;
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 28px rgba(40, 20, 10, 0.18);
+            font-weight: 600;
+            font-size: 0.88rem;
+            animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), toastOut 0.35s ease 2.5s forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+            border: 1.5px solid #f0e8e0;
+        }
+        @keyframes toastIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes toastOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        .toast.info {
+            border-left: 4px solid #7c6ff7;
+        }
+        .toast.warn {
+            border-left: 4px solid #f0a855;
+        }
+
+        /* ========== 飘分动画 ========== */
+        .float-points {
+            position: fixed;
+            pointer-events: none;
+            z-index: 250;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #f0a855;
+            animation: floatUp 1.2s ease-out forwards;
+            text-shadow: 0 1px 4px rgba(240, 168, 85, 0.4);
+        }
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-50px) scale(1.3);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-90px) scale(0.8);
+            }
+        }
+        /* 庆祝粒子 */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 260;
+            font-size: 1.5rem;
+            animation: confettiFall 1.8s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-20px) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg) scale(0.3);
+            }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+                padding: 12px 10px 30px;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: column;
+            }
+            .wish-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                padding: 0 12px;
+                height: 52px;
+            }
+            .nav-brand {
+                font-size: 1.1rem;
+                gap: 6px;
+            }
+            .nav-brand .logo-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 1.2rem;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .user-badge {
+                font-size: 0.75rem;
+                padding: 5px 10px 5px 5px;
+            }
+            .user-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+            .modal {
+                padding: 20px 18px;
+                width: 95%;
+            }
+        }
+        @media (max-width: 480px) {
+            .filter-tags {
+                gap: 5px;
+            }
+            .filter-tag {
+                padding: 5px 10px;
+                font-size: 0.7rem;
+            }
+            .wish-card {
+                padding: 14px 16px;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 顶部导航 ==================== -->
+    <nav class="navbar">
+        <div class="nav-brand" onclick="scrollToTop()">
+            <div class="logo-icon">🙏</div>
+            <span>行行好</span>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-primary" onclick="openPublishModal()" id="btnPublish">✨ 发布心愿</button>
+            <div class="user-badge">
+                <div class="user-avatar">😊</div>
+                <span>暖心小明</span>
+                <span class="points-display" id="myPoints">🪙 120</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 主布局 ==================== -->
+    <div class="main-container">
+        <!-- 内容区 -->
+        <div class="content-area">
+            <!-- 筛选标签 -->
+            <div class="section-header">
+                <span class="section-title">🌈 心愿广场</span>
+                <div class="filter-tags" id="filterTags">
+                    <span class="filter-tag active" data-filter="all">全部心愿</span>
+                    <span class="filter-tag" data-filter="🎓">🎓 助学成长</span>
+                    <span class="filter-tag" data-filter="💝">💝 亲情陪伴</span>
+                    <span class="filter-tag" data-filter="🐾">🐾 动物关怀</span>
+                    <span class="filter-tag" data-filter="🏘️">🏘️ 社区美好</span>
+                    <span class="filter-tag" data-filter="🌱">🌱 个人成长</span>
+                </div>
+            </div>
+            <!-- 心愿卡片网格 -->
+            <div class="wish-grid" id="wishGrid"></div>
+        </div>
+
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <!-- 热门榜单 -->
+            <div class="sidebar-card">
+                <div class="sidebar-title">🏆 热门心愿榜单</div>
+                <div id="rankList"></div>
+            </div>
+            <!-- AI Agent 工作台 -->
+            <div class="sidebar-card">
+                <div class="sidebar-title">
+                    🤖 AI Agent 矩阵
+                    <span class="admin-badge-mini">👤 仅1人运维</span>
+                </div>
+                <div class="agent-list" id="agentList"></div>
+                <div style="margin-top:10px;font-size:0.7rem;color:var(--text-light);text-align:center;line-height:1.5;">
+                    ⚡ 5个AI Agent全自动运行<br>审核·包装·统计·积分·推荐
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 发布心愿弹窗 ==================== -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none;">
+        <div class="modal" id="publishModal">
+            <h3>✨ 发布你的心愿</h3>
+            <p class="subtitle">说出你的心愿，AI帮你包装、匹配助力者</p>
+            <textarea id="wishInput" placeholder="例如：希望能给山区的孩子们捐100本书，让知识传递温暖..." maxlength="200"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/200</div>
+            <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" onclick="closePublishModal()">取消</button>
+                <button class="btn btn-primary btn-sm" onclick="submitWish()" id="btnSubmitWish">🙏 提交心愿</button>
+            </div>
+            <!-- AI审核动画层 -->
+            <div class="ai-review-overlay" id="aiReviewOverlay" style="display:none;">
+                <div class="ai-spinner"></div>
+                <div class="ai-review-text" id="aiReviewText">🤖 AI正在审核心愿内容...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Toast容器 ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        (function() {
+            // ==================== 全局状态 ====================
+            let myPoints = 120;
+            const myUserId = 'user_me';
+            const myName = '暖心小明';
+            let wishIdCounter = 100;
+            let currentFilter = 'all';
+            // 记录当前用户已助力过的心愿ID
+            const helpedWishIds = new Set();
+
+            // ==================== 预设心愿数据 ====================
+            const presetWishes = [{
+                id: 1,
+                userId: 'user_alice',
+                userName: '爱心阿琳',
+                userEmoji: '👩‍🦰',
+                content: '希望能给山区孩子们捐100本书，建一个小小图书角',
+                aiMessage: '每一份助力，都是知识的种子，终将开出希望的花。你的一键善行，让山区孩子的世界多了一本书的厚度🌱',
+                tag: '🎓',
+                tagLabel: '助学成长',
+                target: 100,
+                current: 89,
+                deadlineMinutes: 45, // 模拟剩余时间（分钟）
+                createdAt: Date.now() - 3600000,
+            }, {
+                id: 2,
+                userId: 'user_bob',
+                userName: '温暖大刘',
+                userEmoji: '👨',
+                content: '希望能帮小区里的流浪猫找到温暖的家',
+                aiMessage: '每一个小生命都值得被温柔以待。你的一份善意，可能就是一只猫咪命运的转折点🐱💝',
+                tag: '🐾',
+                tagLabel: '动物关怀',
+                target: 50,
+                current: 34,
+                deadlineMinutes: 120,
+                createdAt: Date.now() - 1800000,
+            }, {
+                id: 3,
+                userId: 'user_carol',
+                userName: '追梦小雅',
+                userEmoji: '👩‍🦳',
+                content: '希望能带妈妈去看一次大海，她辛苦了一辈子',
+                aiMessage: '爱需要表达，更需要行动。帮TA实现这份温暖的孝心，让海风带去儿女最深的感恩💝🌊',
+                tag: '💝',
+                tagLabel: '亲情陪伴',
+                target: 200,
+                current: 158,
+                deadlineMinutes: 200,
+                createdAt: Date.now() - 7200000,
+            }, {
+                id: 4,
+                userId: 'user_dave',
+                userName: '吉他少年',
+                userEmoji: '🧑‍🎤',
+                content: '希望能学会弹吉他，在奶奶生日那天弹给她听',
+                aiMessage: '成长路上，每一份鼓励都是前行的力量。让音乐成为爱的语言，弹给最亲的人听🎸✨',
+                tag: '🌱',
+                tagLabel: '个人成长',
+                target: 80,
+                current: 18,
+                deadlineMinutes: 30,
+                createdAt: Date.now() - 600000,
+            }, {
+                id: 5,
+                userId: 'user_eve',
+                userName: '邻里张姐',
+                userEmoji: '👩‍🦱',
+                content: '希望小区能增加更多健身器材，让老人们有地方锻炼',
+                aiMessage: '美好的社区由每一个微小的愿望构筑。一起让它成真，让长辈们的晚年更健康更快乐🏘️💪',
+                tag: '🏘️',
+                tagLabel: '社区美好',
+                target: 60,
+                current: 57,
+                deadlineMinutes: 8,
+                createdAt: Date.now() - 300000,
+            }, {
+                id: 6,
+                userId: 'user_frank',
+                userName: '文艺小青',
+                userEmoji: '🧑‍🎨',
+                content: '希望能在社区办一场免费的艺术展览，展示大家的创作',
+                aiMessage: '艺术点亮生活，每一个创意都值得被看见。你的助力让社区文化更加丰富多彩🎨🌟',
+                tag: '🏘️',
+                tagLabel: '社区美好',
+                target: 90,
+                current: 42,
+                deadlineMinutes: 150,
+                createdAt: Date.now() - 2400000,
+            }, ];
+            let allWishes = [...presetWishes];
+
+            // ==================== AI Agent 状态 ====================
+            const agentConfig = [
+                { id: 'agent_review', name: '心愿审核Agent', desc: '智能过滤违规内容', dotClass: 'online',
+                    statusText: '实时监控中' },
+                { id: 'agent_package', name: '心愿包装Agent', desc: '自动生成暖心祝福文案', dotClass: 'online',
+                statusText: '待命中' },
+                { id: 'agent_stats', name: '助力统计Agent', desc: '实时统计+进度条+榜单', dotClass: 'busy', statusText: '正在更新榜单' },
+                { id: 'agent_points', name: '积分发放Agent', desc: '达成后自动派发积分', dotClass: 'online', statusText: '规则就绪' },
+                { id: 'agent_recommend', name: '推荐匹配Agent', desc: '精准推送助力机会', dotClass: 'online', statusText: '优化推荐中' },
+            ];
+
+            // ==================== DOM引用 ====================
+            const wishGrid = document.getElementById('wishGrid');
+            const rankList = document.getElementById('rankList');
+            const agentListEl = document.getElementById('agentList');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const wishInput = document.getElementById('wishInput');
+            const charCountEl = document.getElementById('charCount');
+            const aiReviewOverlay = document.getElementById('aiReviewOverlay');
+            const aiReviewText = document.getElementById('aiReviewText');
+            const myPointsEl = document.getElementById('myPoints');
+            const toastContainer = document.getElementById('toastContainer');
+            const filterTagsContainer = document.getElementById('filterTags');
+
+            // ==================== 渲染函数 ====================
+            function renderAll() {
+                renderWishGrid();
+                renderRankList();
+                renderAgentList();
+                updateMyPoints();
+            }
+
+            function getFilteredWishes() {
+                if (currentFilter === 'all') return allWishes;
+                return allWishes.filter(w => w.tag === currentFilter);
+            }
+
+            function getWishStatus(wish) {
+                if (wish.current >= wish.target) return 'achieved';
+                if (wish.deadlineMinutes <= 0 && wish.current < wish.target) return 'failed';
+                return 'active';
+            }
+
+            function renderWishGrid() {
+                const filtered = getFilteredWishes();
+                // 排序：即将到期且未达成的排前面，已达成的排后面
+                const sorted = [...filtered].sort((a, b) => {
+                    const sa = getWishStatus(a);
+                    const sb = getWishStatus(b);
+                    if (sa === 'active' && sb !== 'active') return -1;
+                    if (sa !== 'active' && sb === 'active') return 1;
+                    if (sa === 'active' && sb === 'active') return a.deadlineMinutes - b.deadlineMinutes;
+                    return b.current / b.target - a.current / a.target;
+                });
+
+                wishGrid.innerHTML = sorted.map(w => {
+                    const status = getWishStatus(w);
+                    const progressPct = Math.min(100, Math.round((w.current / w.target) * 100));
+                    const isNearFull = progressPct >= 85 && status === 'active';
+                    const isUrgent = w.deadlineMinutes <= 15 && status === 'active';
+                    const isHelped = helpedWishIds.has(w.id);
+                    const isOwn = w.userId === myUserId;
+
+                    let cardClass = 'wish-card';
+                    if (isUrgent) cardClass += ' urgent';
+                    if (status === 'achieved') cardClass += ' achieved';
+
+                    // 时间显示
+                    let timeHTML = '';
+                    if (status === 'achieved') {
+                        timeHTML = '<span class="achieved-badge">🎉 心愿已成真！</span>';
+                    } else if (status === 'failed') {
+                        timeHTML = '<span class="failed-badge">⏰ 已到期·愿败无损失</span>';
+                    } else if (w.deadlineMinutes <= 15) {
+                        timeHTML =
+                            `<span class="time-label warning">⏰ 剩余${w.deadlineMinutes}分钟·紧急</span>`;
+                    } else if (w.deadlineMinutes < 60) {
+                        timeHTML = `<span class="time-label">🕐 剩余${w.deadlineMinutes}分钟</span>`;
+                    } else {
+                        const hrs = Math.floor(w.deadlineMinutes / 60);
+                        const mins = w.deadlineMinutes % 60;
+                        timeHTML =
+                            `<span class="time-label">🕐 剩余${hrs}小时${mins > 0 ? mins + '分' : ''}</span>`;
+                    }
+
+                    // 按钮状态
+                    let btnHTML = '';
+                    if (status === 'achieved') {
+                        btnHTML =
+                            '<button class="btn-help helped" disabled>✅ 已达成 · 积分已发放</button>';
+                    } else if (status === 'failed') {
+                        btnHTML =
+                            '<button class="btn-help helped" disabled>⏰ 已到期 · 无人损失</button>';
+                    } else if (isHelped) {
+                        btnHTML = '<button class="btn-help helped" disabled>🤝 已助力过</button>';
+                    } else if (isOwn) {
+                        btnHTML = '<button class="btn-help helped" disabled>📌 自己的心愿</button>';
+                    } else {
+                        btnHTML =
+                            `<button class="btn-help" onclick="handleHelp(${w.id}, this)" id="helpBtn-${w.id}">🙏 行行好·助力祝福</button>`;
+                    }
+
+                    return `
+                <div class="${cardClass}" data-tag="${w.tag}" data-id="${w.id}">
+                  <div class="card-header">
+                    <div class="user-avatar-sm">${w.userEmoji}</div>
+                    <span class="user-name">${w.userName}</span>
+                    ${timeHTML}
+                  </div>
+                  <div class="wish-content">「${w.content}」</div>
+                  <div class="ai-message">${w.aiMessage}</div>
+                  <div class="tag-row">
+                    <span class="wish-tag">${w.tag} ${w.tagLabel}</span>
+                    <span class="wish-tag">目标${w.target}助力</span>
+                    ${status === 'active' && isUrgent ? '<span class="wish-tag" style="background:#fff5f2;color:#e85d3c;">🔥 即将到期</span>' : ''}
+                  </div>
+                  <div class="progress-section">
+                    <div class="progress-info">
+                      <span>已助力 <strong>${w.current}</strong> 次</span>
+                      <span>${progressPct}%</span>
+                    </div>
+                    <div class="progress-bar-wrap">
+                      <div class="progress-bar-fill ${isNearFull ? 'near-full' : ''}" style="width:${progressPct}%;"></div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    ${btnHTML}
+                    <div class="helper-avatars">
+                      ${generateHelperDots(w.current)}
+                    </div>
+                    <span class="helper-count">${w.current}人助力</span>
+                  </div>
+                </div>`;
+                }).join('');
+            }
+
+            function generateHelperDots(count) {
+                const displayCount = Math.min(count, 5);
+                const emojis = ['💛', '🧡', '❤️', '💚', '💙', '💜', '🤍', '🩷'];
+                let dots = '';
+                for (let i = 0; i < displayCount; i++) {
+                    dots +=
+                        `<span class="helper-avatar-dot" style="background:#fef5ee;font-size:0.7rem;">${emojis[i % emojis.length]}</span>`;
+                }
+                return dots;
+            }
+
+            function renderRankList() {
+                const sorted = [...allWishes]
+                    .filter(w => getWishStatus(w) === 'active' || getWishStatus(w) === 'achieved')
+                    .sort((a, b) => b.current - a.current)
+                    .slice(0, 5);
+                rankList.innerHTML = sorted.map((w, i) => {
+                    const rankClass = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
+                    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
+                    const status = getWishStatus(w);
+                    const statusLabel = status === 'achieved' ? '✅已达成' : status === 'failed' ? '⏰已到期' :
+                        `${w.current}/${w.target}`;
+                    return `
+                <div class="rank-item">
+                  <span class="rank-num ${rankClass}">${medal}</span>
+                  <div class="rank-info">
+                    <div class="rank-title">${w.content.slice(0, 22)}${w.content.length > 22 ? '...' : ''}</div>
+                    <div class="rank-meta">${statusLabel} · ${w.tagLabel}</div>
+                  </div>
+                </div>`;
+                }).join('');
+            }
+
+            function renderAgentList() {
+                agentListEl.innerHTML = agentConfig.map(a => `
+              <div class="agent-item">
+                <div class="agent-dot ${a.dotClass}"></div>
+                <span class="agent-name">${a.name}</span>
+                <span class="agent-status">${a.statusText}</span>
+              </div>`).join('');
+            }
+
+            function updateMyPoints() {
+                myPointsEl.textContent = `🪙 ${myPoints}`;
+            }
+
+            // ==================== 助力逻辑 ====================
+            window.handleHelp = function(wishId, btnEl) {
+                const wish = allWishes.find(w => w.id === wishId);
+                if (!wish) return;
+                if (helpedWishIds.has(wishId)) return;
+                if (getWishStatus(wish) !== 'active') return;
+                if (wish.userId === myUserId) return;
+
+                // 标记已助力
+                helpedWishIds.add(wishId);
+                wish.current += 1;
+                myPoints += 1;
+
+                // 按钮变灰
+                if (btnEl) {
+                    btnEl.disabled = true;
+                    btnEl.classList.add('helped');
+                    btnEl.textContent = '🤝 已助力过';
+                }
+
+                // 飘分动画
+                if (btnEl) {
+                    const rect = btnEl.getBoundingClientRect();
+                    spawnFloatPoints(rect.left + rect.width / 2, rect.top, '+1 善行积分');
+                }
+
+                // Toast
+                showToast('success', `🙏 你助力的心愿「${wish.content.slice(0,18)}...」进度+1，获得1积分！`);
+
+                // 检查是否达成
+                if (wish.current >= wish.target) {
+                    setTimeout(() => {
+                        showToast('info',
+                            `🎉 心愿「${wish.content.slice(0,18)}...」已达成！AI将自动发放积分给所有助力者`);
+                        spawnConfetti();
+                        // 模拟Agent忙碌
+                        triggerAgentBusy('agent_points', '正在发放积分...');
+                        setTimeout(() => resetAgentStatus('agent_points', '规则就绪'), 2500);
+                    }, 400);
+                }
+
+                // 如果接近达成，触发进度条发光
+                if (wish.current >= wish.target * 0.85 && wish.current < wish.target) {
+                    triggerAgentBusy('agent_stats', '更新热门榜单...');
+                    setTimeout(() => resetAgentStatus('agent_stats', '实时监控中'), 1800);
+                }
+
+                updateMyPoints();
+                renderAll();
+            };
+
+            // ==================== 发布心愿 ====================
+            window.openPublishModal = function() {
+                modalOverlay.style.display = 'flex';
+                wishInput.value = '';
+                charCountEl.textContent = '0';
+                aiReviewOverlay.style.display = 'none';
+                wishInput.focus();
+            };
+
+            window.closePublishModal = function() {
+                if (aiReviewOverlay.style.display === 'flex') return; // 审核中不可关闭
+                modalOverlay.style.display = 'none';
+            };
+
+            window.submitWish = function() {
+                const content = wishInput.value.trim();
+                if (!content) {
+                    showToast('warn', '请填写心愿内容哦~');
+                    wishInput.focus();
+                    return;
+                }
+                if (content.length < 5) {
+                    showToast('warn', '心愿内容太短了，请描述得更详细一些吧~');
+                    return;
+                }
+                // 显示AI审核动画
+                aiReviewOverlay.style.display = 'flex';
+                aiReviewText.textContent = '🤖 AI正在审核心愿内容...';
+                document.getElementById('btnSubmitWish').disabled = true;
+
+                // 模拟AI审核（1.5-3秒）
+                const reviewDuration = 1500 + Math.random() * 1500;
+                setTimeout(() => {
+                    aiReviewText.textContent = '🔍 检测内容合规性...';
+                }, 600);
+                setTimeout(() => {
+                    aiReviewText.textContent = '🏷️ AI自动分类标签中...';
+                }, 1200);
+                setTimeout(() => {
+                    aiReviewText.textContent = '✍️ 生成暖心祝福文案...';
+                }, 1800);
+
+                setTimeout(() => {
+                    // AI审核判定
+                    const reviewResult = aiReview(content);
+                    if (reviewResult.passed) {
+                        // 通过
+                        aiReviewText.textContent = '✅ 审核通过！心愿发布成功~';
+                        setTimeout(() => {
+                            const newWish = {
+                                id: ++wishIdCounter,
+                                userId: myUserId,
+                                userName: myName,
+                                userEmoji: '😊',
+                                content: content,
+                                aiMessage: reviewResult.aiMessage,
+                                tag: reviewResult.tag,
+                                tagLabel: reviewResult.tagLabel,
+                                target: reviewResult.target,
+                                current: 0,
+                                deadlineMinutes: 60 + Math.floor(Math.random() * 180),
+                                createdAt: Date.now(),
+                            };
+                            allWishes.unshift(newWish);
+                            aiReviewOverlay.style.display = 'none';
+                            document.getElementById('btnSubmitWish').disabled = false;
+                            modalOverlay.style.display = 'none';
+                            showToast('success', '✨ 心愿发布成功！AI已自动生成暖心文案，等待大家助力~');
+                            currentFilter = 'all';
+                            document.querySelectorAll('.filter-tag').forEach(t => t.classList
+                                .remove('active'));
+                            document.querySelector('.filter-tag[data-filter="all"]')?.classList
+                                .add('active');
+                            renderAll();
+                            // 触发包装Agent状态
+                            triggerAgentBusy('agent_package', '刚生成了一条暖心文案');
+                            setTimeout(() => resetAgentStatus('agent_package', '待命中'), 2000);
+                        }, 600);
+                    } else {
+                        // 拒绝
+                        aiReviewText.textContent = `⚠️ ${reviewResult.reason}`;
+                        setTimeout(() => {
+                            aiReviewOverlay.style.display = 'none';
+                            document.getElementById('btnSubmitWish').disabled = false;
+                            showToast('warn', `审核未通过：${reviewResult.reason} 请修改后重新提交~`);
+                            wishInput.focus();
+                        }, 1500);
+                    }
+                }, reviewDuration);
+            };
+
+            function aiReview(content) {
+                // 模拟AI审核规则
+                const lowerContent = content.toLowerCase();
+                // 检测营销/广告关键词
+                const spamWords = ['加微信', '加v', 'wx', 'qq', '电话', '手机号', 'http', 'www', '免费领取', '扫码',
+                    '赚钱', '代理', '推广', '广告'
+                ];
+                for (const word of spamWords) {
+                    if (lowerContent.includes(word)) {
+                        return {
+                            passed: false,
+                            reason: '检测到疑似营销/广告内容，心愿广场禁止商业推广哦~'
+                        };
+                    }
+                }
+                // 检测低俗内容
+                const vulgarWords = ['骂', '脏话', '暴力', '色情', '赌博'];
+                for (const word of vulgarWords) {
+                    if (lowerContent.includes(word)) {
+                        return { passed: false, reason: '内容包含不当词汇，请保持温暖善意的心愿氛围~' };
+                    }
+                }
+                // 检测是否过于简短或无意义
+                if (content.length < 8 && !content.includes('希望') && !content.includes('想')) {
+                    return { passed: false, reason: '心愿内容不够明确，请更具体地描述你的愿望吧~' };
+                }
+
+                // AI自动分类
+                const tagRules = [
+                    { tag: '🎓', tagLabel: '助学成长', keywords: ['书', '学习', '孩子', '学生', '学校', '教育', '知识',
+                            '山区', '捐'
+                        ] },
+                    { tag: '💝', tagLabel: '亲情陪伴', keywords: ['妈妈', '爸爸', '父母', '家人', '奶奶', '爷爷', '亲', '陪伴',
+                            '家', '孝'
+                        ] },
+                    { tag: '🐾', tagLabel: '动物关怀', keywords: ['猫', '狗', '动物', '流浪', '宠物', '小动物', '救助'] },
+                    { tag: '🏘️', tagLabel: '社区美好', keywords: ['小区', '社区', '邻里', '健身', '器材', '环境', '公共',
+                            '邻居'
+                        ] },
+                    { tag: '🌱', tagLabel: '个人成长', keywords: ['学', '技能', '成长', '梦想', '目标', '进步', '吉他',
+                            '钢琴', '画', '艺术'
+                        ] },
+                    { tag: '🤝', tagLabel: '邻里互助', keywords: ['帮', '互助', '帮忙', '照顾', '陪伴老人'] },
+                ];
+                let matchedTag = { tag: '🌟', tagLabel: '美好心愿' };
+                for (const rule of tagRules) {
+                    for (const kw of rule.keywords) {
+                        if (content.includes(kw)) {
+                            matchedTag = { tag: rule.tag, tagLabel: rule.tagLabel };
+                            break;
+                        }
+                    }
+                    if (matchedTag.tag !== '🌟') break;
+                }
+
+                // AI生成暖心文案
+                const aiMessages = {
+                    '🎓': [
+                        '每一份助力，都是知识的种子，终将开出希望的花🌱',
+                        '教育改变命运，你的一份善心让更多孩子看到更大的世界📚',
+                        '书香传递温暖，让知识的光芒照亮每一个角落✨',
+                    ],
+                    '💝': [
+                        '爱需要表达，更需要行动。帮TA实现这份温暖的孝心💝',
+                        '陪伴是最长情的告白，让这份心愿成为最美的回忆🌊',
+                        '家人是我们永远的港湾，助力这份心愿，温暖一个家庭🏠',
+                    ],
+                    '🐾': [
+                        '每一个小生命都值得被温柔以待🐱💝',
+                        '你的一份善意，可能就是一只小动物命运的转折点🏡',
+                        '让爱不流浪，温暖每一只小动物🐾',
+                    ],
+                    '🏘️': [
+                        '美好的社区由每一个微小的愿望构筑🏘️💪',
+                        '邻里互助，让社区更有温度，让生活更美好🌟',
+                        '每一个社区梦想都值得被实现，一起加油🤝',
+                    ],
+                    '🌱': [
+                        '成长路上，每一份鼓励都是前行的力量✨',
+                        '梦想需要浇灌，你的助力让这颗种子更快发芽🌱',
+                        '为每一个追梦人加油，让热爱绽放光芒🎸',
+                    ],
+                };
+                const messages = aiMessages[matchedTag.tag] || [
+                    '每一个心愿都值得被认真对待，让善意传递下去💫',
+                    '世界因善行而温暖，感谢你让这个世界多一份美好🌟',
+                ];
+                const aiMessage = messages[Math.floor(Math.random() * messages.length)];
+
+                // 根据心愿类型设定合理目标
+                const targetMap = { '🎓': 100, '💝': 150, '🐾': 60, '🏘️': 70, '🌱': 80, '🤝': 50, '🌟': 60 };
+                const target = targetMap[matchedTag.tag] || 60;
+
+                return { passed: true, aiMessage, tag: matchedTag.tag, tagLabel: matchedTag.tagLabel, target };
+            }
+
+            // ==================== 辅助函数 ====================
+            function spawnFloatPoints(x, y, text) {
+                const el = document.createElement('div');
+                el.className = 'float-points';
+                el.textContent = text;
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1300);
+            }
+
+            function spawnConfetti() {
+                const emojis = ['🎉', '✨', '💫', '🌟', '🎊', '💝', '🥳', '🎈', '💖', '🙏'];
+                for (let i = 0; i < 18; i++) {
+                    setTimeout(() => {
+                        const el = document.createElement('div');
+                        el.className = 'confetti';
+                        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        el.style.left = (10 + Math.random() * 80) + '%';
+                        el.style.top = -(20 + Math.random() * 60) + 'px';
+                        el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                        document.body.appendChild(el);
+                        setTimeout(() => el.remove(), 2500);
+                    }, i * 60);
+                }
+            }
+
+            function showToast(type, message) {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                const icons = { success: '✅', info: 'ℹ️', warn: '⚠️' };
+                toast.innerHTML = `<span>${icons[type] || '📢'}</span> ${message}`;
+                toastContainer.appendChild(toast);
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 3000);
+            }
+
+            function triggerAgentBusy(agentId, statusText) {
+                const agent = agentConfig.find(a => a.id === agentId);
+                if (agent) {
+                    agent.dotClass = 'busy';
+                    agent.statusText = statusText;
+                    renderAgentList();
+                }
+            }
+
+            function resetAgentStatus(agentId, statusText) {
+                const agent = agentConfig.find(a => a.id === agentId);
+                if (agent) {
+                    agent.dotClass = 'online';
+                    agent.statusText = statusText;
+                    renderAgentList();
+                }
+            }
+
+            window.scrollToTop = function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // ==================== 事件监听 ====================
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay && aiReviewOverlay.style.display !== 'flex') {
+                    closePublishModal();
+                }
+            });
+
+            wishInput.addEventListener('input', function() {
+                charCountEl.textContent = this.value.length;
+                if (this.value.length > 180) {
+                    charCountEl.style.color = '#e85d3c';
+                } else {
+                    charCountEl.style.color = '';
+                }
+            });
+
+            // 筛选标签点击
+            filterTagsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('filter-tag')) {
+                    document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove(
+                        'active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.filter;
+                    renderWishGrid();
+                }
+            });
+
+            // ESC关闭弹窗
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modalOverlay.style.display === 'flex' && aiReviewOverlay.style
+                    .display !== 'flex') {
+                    closePublishModal();
+                }
+            });
+
+            // ==================== 模拟倒计时 ====================
+            function tickDeadlines() {
+                let changed = false;
+                allWishes.forEach(w => {
+                    if (w.deadlineMinutes > 0 && w.current < w.target) {
+                        w.deadlineMinutes -= 1;
+                        changed = true;
+                        // 到期判定
+                        if (w.deadlineMinutes <= 0 && w.current < w.target) {
+                            // 心愿失败，无人损失
+                            showToast('info',
+                                `⏰ 心愿「${w.content.slice(0,15)}...」已到期未达成，所有助力者无损失，不扣分不消耗权益`);
+                            triggerAgentBusy('agent_stats', '更新到期判定...');
+                            setTimeout(() => resetAgentStatus('agent_stats', '实时监控中'), 2000);
+                        }
+                    }
+                });
+                if (changed) {
+                    renderAll();
+                }
+            }
+            // 每30秒tick一次（demo加速：30秒=模拟1分钟）
+            setInterval(tickDeadlines, 30000);
+
+            // ==================== 模拟AI Agent偶尔状态变化 ====================
+            function randomAgentActivity() {
+                const randomAgent = agentConfig[Math.floor(Math.random() * agentConfig.length)];
+                const activities = ['处理中...', '优化中...', '更新数据...', '同步完成', '扫描中...'];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                triggerAgentBusy(randomAgent.id, activity);
+                setTimeout(() => {
+                    resetAgentStatus(randomAgent.id,
+                        randomAgent.id === 'agent_stats' ? '实时监控中' :
+                        randomAgent.id === 'agent_package' ? '待命中' :
+                        randomAgent.id === 'agent_review' ? '实时监控中' :
+                        randomAgent.id === 'agent_points' ? '规则就绪' : '优化推荐中'
+                    );
+                }, 1500 + Math.random() * 2000);
+            }
+            setInterval(randomAgentActivity, 8000);
+
+            // ==================== 初始渲染 ====================
+            renderAll();
+
+            // ==================== 初始展示Toast ====================
+            setTimeout(() => {
+                showToast('info', '🤖 AI Agent矩阵已就绪 · 5个Agent自动运行中 · 仅1人运维');
+            }, 800);
+
+            console.log('🙏 行行好 · AI心愿助力平台 Demo已就绪');
+            console.log('📋 功能：心愿发布 | AI智能审核 | 实时助力统计 | 进度条可视化 | 积分自动发放');
+            console.log('🤖 AI Agent矩阵：审核Agent | 包装Agent | 统计Agent | 积分Agent | 推荐Agent');
+            console.log('👤 一人公司模式：仅超级个体负责规则设定，其余全由AI Agent自动完成');
+            console.log('💡 试试：点击"行行好·助力祝福"按钮助力他人心愿，或点击"发布心愿"创建自己的心愿');
+            console.log('⏰ 倒计时模拟：每30秒减少1分钟，可观察心愿到期判定逻辑');
+        })();
+    </script>
+</body>
+</html>
